@@ -1,38 +1,413 @@
-.App {
-  text-align: center;
+/* =======================================================================
+   BASE STYLES & LAYOUT
+   ======================================================================= */
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #000; 
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.container {
+    padding: 0 10px 10px 10px; 
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.header {
+    font-size: 36px; 
+    font-weight: 700;
+    margin-bottom: 20px; 
+    margin-top: 20px; 
+    color: #fff; 
+    text-align: left; 
+    padding-left: 20px; 
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* =======================================================================
+   FEEDBACK/ERROR/LOADING STYLES (General)
+   ======================================================================= */
+
+.center-container {
+    display: flex;
+    flex-direction: column;
+    /* Changed align-items to flex-start for mobile/filter screens */
+    align-items: flex-start; 
+    min-height: 100vh; 
+    text-align: center;
+    padding: 0 0 20px 0; 
 }
 
-.App-link {
-  color: #61dafb;
+.loading-text {
+    margin-top: 15px;
+    font-size: 18px; 
+    color: #007bff;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.error-box {
+    background-color: #fee2e2;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #ef4444;
+    margin: 10px;
+}
+
+.no-content-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px; 
+    background-color: #222; 
+    border-radius: 10px;
+    margin-top: 30px;
+    margin-left: 20px;
+    margin-right: 20px;
+    max-width: 700px;
+    align-self: center; /* Centers the container when visible */
+}
+
+.no-content-text {
+    color: #ffaaaa;
+    font-weight: bold;
+    font-size: 20px; 
+}
+
+.info-text {
+    color: #bbb;
+    margin-bottom: 30px; 
+    font-size: 18px; 
+}
+
+.refresh-button {
+    background-color: #007bff;
+    color: #fff;
+    padding: 15px 30px; 
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 20px; 
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.refresh-button:focus,
+.refresh-button:hover {
+    outline: none;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.7);
+}
+
+.refresh-button.secondary {
+    background-color: #6c757d;
+}
+
+/* Simple CSS Spinner */
+.spinner {
+    border: 6px solid rgba(0, 123, 255, 0.1); 
+    border-top: 6px solid #007bff;
+    border-radius: 50%;
+    width: 60px; 
+    height: 60px; 
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+/* =======================================================================
+   CLASS SELECTION SCREEN STYLES (TV/Desktop - Horizontal Flex/Carousel)
+   ======================================================================= */
+
+.class-selection-grid {
+    /* DEFAULT: HORIZONTAL FLEX for desktop/TV */
+    display: flex; 
+    flex-wrap: wrap;
+    overflow-x: auto; 
+    white-space: nowrap; 
+    gap: 40px; 
+    max-width: 100%; 
+    margin-top: 60px; 
+    padding: 10px 80px; /* Large padding for edges */
+    justify-content: flex-start;
+    align-items: center; 
+    
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.class-selection-grid::-webkit-scrollbar {
+    display: none;
+}
+
+
+.class-card-button {
+    /* TV DIMENSIONS: Large fixed size */
+    flex: 0 0 200px; 
+    height: 220px;
+    width: 220px; 
+    
+    background-size: cover;
+    background-position: center;
+    border: 8px solid transparent; 
+    border-radius: 15px; 
+    padding: 0;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; 
+    background-color: transparent;
+}
+
+/* Styling for remote focus (VITAL for TV remotes) */
+.class-card-button:focus, 
+.class-card-button:hover {
+    border-color: #ffd700; 
+    outline: none;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 1); 
+    transform: scale(1.1); 
+}
+
+/* 🛑 MOBILE OPTIMIZATION 🛑
+   Override styles for screens smaller than 768px (THE COLLAPSE FIX)
+   ===================================================================== */
+@media (max-width: 768px) {
+    .header {
+        font-size: 28px;
+        margin-bottom: 10px;
+        padding-left: 15px;
+    }
+
+    .info-text {
+        font-size: 16px;
+    }
+    
+    .class-selection-grid {
+        /* 🛑 CRITICAL FIX: Switch to a two-column grid layout */
+        display: grid; 
+        grid-template-columns: repeat(2, 1fr); /* TWO COLUMNS */
+        grid-auto-rows: 220px; /* Forces row height, fixing the collapse */
+        
+        overflow-x: hidden; 
+        padding: 0 15px; 
+        gap: 15px; 
+        margin-top: 30px;
+        
+        /* Reset flex properties */
+        flex-wrap: wrap; 
+        white-space: normal;
+        align-items: stretch;
+    }
+
+    .class-card-button {
+        /* Mobile Grid DIMENSIONS: Reset flex properties, rely on Grid */
+        flex: 0 0 200px; /* Reset fixed width */
+        width: 150px; 
+        height: 100%; /* Take full height from grid-auto-rows */
+        border: 4px solid transparent; 
+        border-radius: 10px;
+        
+        transform: none !important;
+        margin: 0;
+        min-width: 0;
+        
+        /* Apply a solid color background for debugging/safety in case image fails */
+        background-color: #444; 
+    }
+
+    .class-card-button:focus, 
+    .class-card-button:hover {
+        transform: none; 
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+    }
+}
+
+
+/* =======================================================================
+   MODAL STYLES (TV-Optimized Layout)
+   ======================================================================= */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #000;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: hidden; 
+}
+
+.modal-content {
+    background-color: #1a1a1a;
+    width: 100%; 
+    height: 100vh;
+    border-radius: 0;
+    padding: 10px;
+    position: relative;
+    display: flex;
+    flex-direction: column; 
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px; 
+    right: 15px; 
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    font-size: 20px; 
+    cursor: pointer;
+    z-index: 1001;
+    padding: 10px 15px; 
+    border-radius: 5px;
+    transition: background-color 0.2s, outline 0.2s;
+}
+
+.modal-close:focus,
+.modal-close:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    outline: 3px solid white; 
+}
+
+.modal-top-section {
+    display: flex;
+    flex-direction: column; 
+    flex-grow: 1; 
+    padding-top: 40px; 
+    overflow-y: auto; 
+}
+
+.modal-player-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1300px; 
+    margin: 0 auto; 
+    order: 2;
+}
+
+.modal-player-wrapper .full-screen-player-iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9; 
+    min-height: 500px; 
+    pointer-events: auto; 
+}
+
+.modal-video-details {
+    color: #fff;
+    padding: 25px 0; 
+    width: 90%;
+    max-width: 1300px; 
+    margin: 0 auto;
+    border-bottom: 1px solid #444;
+    margin-bottom: 20px;
+    order: 3;
+}
+
+.modal-video-details h2 {
+    font-size: 28px; 
+    margin-top: 0;
+}
+
+.modal-meta {
+    font-size: 16px; 
+    color: #bbb;
+    margin-bottom: 5px;
+}
+
+/* --- BOTTOM SECTION: Next Videos (Horizontal List) --- */
+.modal-bottom-sidebar {
+    flex: 0 0 auto; 
+    padding: 15px 0; 
+    width: 90%;
+    max-width: 1300px; 
+    margin: 0 auto;
+    order: 1; 
+}
+
+.modal-bottom-sidebar h3 {
+    color: #fff;
+    margin: 10px 0;
+    font-size: 20px; 
+}
+
+.next-videos-list {
+    display: flex;
+    overflow-x: auto; 
+    padding-bottom: 20px; 
+    gap: 30px; 
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.next-videos-list::-webkit-scrollbar {
+    display: none;
+}
+
+
+.next-video-item {
+    flex: 0 0 auto;
+    width: 300px; 
+    height: auto;
+    cursor: pointer;
+    border-radius: 8px;
+    background-color: #2c2c2c;
+    padding: 10px; 
+    transition: background-color 0.2s, transform 0.2s;
+    outline: none; 
+}
+
+/* Focus styles for sidebar items and visual focus */
+.next-video-item:hover, 
+.next-video-item:focus,
+.next-video-item.focused-remote { 
+    background-color: #383838;
+    transform: scale(1.05); 
+    outline: 5px solid yellow; 
+}
+
+.next-video-thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 8px; 
+}
+
+.next-video-title {
+    font-size: 16px; 
+    font-weight: 500;
+    margin: 0;
+    color: #fff;
+}
+
+.next-video-meta {
+    font-size: 14px; 
+    color: #999;
+    margin: 0;
+}
+
+
+/* --- Mobile Responsiveness for Modal (General) --- */
+
+@media (max-width: 900px) {
+    .modal-content {
+        padding: 5px;
+    }
+    .modal-player-wrapper {
+        min-height: 250px;
+        min-width: 250px;
+    }
+
+    .modal-bottom-sidebar {
+        width: 100%;
+        padding-left: 5px;
+        padding-right: 5px;
+    }
 }
