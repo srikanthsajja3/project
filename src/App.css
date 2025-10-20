@@ -6,6 +6,7 @@ body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background-color: #000; 
+    color: #fff;
 }
 
 .container {
@@ -24,6 +25,48 @@ body {
     padding-left: 20px; 
 }
 
+.header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 40px; 
+    box-sizing: border-box;
+}
+
+.back-button, .refresh-button {
+    background-color: #444;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: 2px solid transparent;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+    outline: none;
+}
+
+.back-button:focus,
+.back-button:hover,
+.refresh-button:focus,
+.refresh-button:hover {
+    border-color: #007bff;
+    transform: scale(1.05);
+    background-color: #555;
+}
+
+.refresh-button.secondary {
+    border-color: #555;
+    background-color: transparent;
+}
+
+.refresh-button.secondary:focus,
+.refresh-button.secondary:hover {
+    border-color: #ffd700;
+    background-color: #222;
+}
+
 /* =======================================================================
    FEEDBACK/ERROR/LOADING STYLES (General)
    ======================================================================= */
@@ -31,79 +74,28 @@ body {
 .center-container {
     display: flex;
     flex-direction: column;
-    /* Changed align-items to flex-start for mobile/filter screens */
     align-items: flex-start; 
     min-height: 100vh; 
-    text-align: center;
     padding: 0 0 20px 0; 
+    box-sizing: border-box;
+    width: 100%;
 }
 
-.loading-text {
-    margin-top: 15px;
-    font-size: 18px; 
-    color: #007bff;
-}
-
-.error-box {
-    background-color: #fee2e2;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    border-left: 4px solid #ef4444;
-    margin: 10px;
+.loading-text, .no-content-text, .info-text {
+    color: #ccc;
+    text-align: center;
+    width: 100%;
 }
 
 .no-content-container {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    padding: 60px; 
-    background-color: #222; 
-    border-radius: 10px;
-    margin-top: 30px;
-    margin-left: 20px;
-    margin-right: 20px;
-    max-width: 700px;
-    align-self: center; /* Centers the container when visible */
+    justify-content: center;
+    width: 100%;
+    padding: 50px 0;
 }
 
-.no-content-text {
-    color: #ffaaaa;
-    font-weight: bold;
-    font-size: 20px; 
-}
-
-.info-text {
-    color: #bbb;
-    margin-bottom: 30px; 
-    font-size: 18px; 
-}
-
-.refresh-button {
-    background-color: #007bff;
-    color: #fff;
-    padding: 15px 30px; 
-    border-radius: 8px;
-    border: none;
-    font-weight: bold;
-    cursor: pointer;
-    font-size: 20px; 
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.refresh-button:focus,
-.refresh-button:hover {
-    outline: none;
-    transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(0, 123, 255, 0.7);
-}
-
-.refresh-button.secondary {
-    background-color: #6c757d;
-}
-
-/* Simple CSS Spinner */
 .spinner {
     border: 6px solid rgba(0, 123, 255, 0.1); 
     border-top: 6px solid #007bff;
@@ -111,6 +103,8 @@ body {
     width: 60px; 
     height: 60px; 
     animation: spin 1s linear infinite;
+    align-self: center;
+    margin-top: 50px;
 }
 
 @keyframes spin {
@@ -118,13 +112,11 @@ body {
     100% { transform: rotate(360deg); }
 }
 
-
 /* =======================================================================
-   CLASS SELECTION SCREEN STYLES (TV/Desktop - Horizontal Flex/Carousel)
+   CLASS & VIDEO SELECTION GRID STYLES 
    ======================================================================= */
 
 .class-selection-grid {
-    /* DEFAULT: HORIZONTAL FLEX for desktop/TV */
     display: flex; 
     flex-wrap: wrap;
     overflow-x: auto; 
@@ -132,10 +124,11 @@ body {
     gap: 40px; 
     max-width: 100%; 
     margin-top: 60px; 
-    padding: 10px 80px; /* Large padding for edges */
+    padding: 10px 80px; 
     justify-content: flex-start;
     align-items: center; 
     
+    /* Hide scrollbar */
     -ms-overflow-style: none;
     scrollbar-width: none;
 }
@@ -144,15 +137,20 @@ body {
     display: none;
 }
 
-
 .class-card-button {
-    /* TV DIMENSIONS: Large fixed size */
-    flex: 0 0 200px; 
+    flex: 0 0 220px; 
     height: 220px;
     width: 220px; 
     
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
+    background-color: #333;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
     border: 8px solid transparent; 
     border-radius: 15px; 
     padding: 0;
@@ -160,75 +158,115 @@ body {
     overflow: hidden;
     position: relative;
     transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; 
-    background-color: transparent;
+    outline: none;
 }
 
-/* Styling for remote focus (VITAL for TV remotes) */
 .class-card-button:focus, 
 .class-card-button:hover {
     border-color: #ffd700; 
-    outline: none;
     box-shadow: 0 0 30px rgba(255, 215, 0, 1); 
     transform: scale(1.1); 
 }
 
-/* 🛑 MOBILE OPTIMIZATION 🛑
-   Override styles for screens smaller than 768px (THE COLLAPSE FIX)
-   ===================================================================== */
-@media (max-width: 768px) {
-    .header {
-        font-size: 28px;
-        margin-bottom: 10px;
-        padding-left: 15px;
-    }
-
-    .info-text {
-        font-size: 16px;
-    }
+.class-label-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     
-    .class-selection-grid {
-        /* 🛑 CRITICAL FIX: Switch to a two-column grid layout */
-        display: grid; 
-        grid-template-columns: repeat(2, 1fr); /* TWO COLUMNS */
-        grid-auto-rows: 220px; /* Forces row height, fixing the collapse */
-        
-        overflow-x: hidden; 
-        padding: 0 15px; 
-        gap: 15px; 
-        margin-top: 30px;
-        
-        /* Reset flex properties */
-        flex-wrap: wrap; 
-        white-space: normal;
-        align-items: stretch;
-    }
-
-    .class-card-button {
-        /* Mobile Grid DIMENSIONS: Reset flex properties, rely on Grid */
-        flex: 0 0 200px; /* Reset fixed width */
-        width: 150px; 
-        height: 100%; /* Take full height from grid-auto-rows */
-        border: 4px solid transparent; 
-        border-radius: 10px;
-        
-        transform: none !important;
-        margin: 0;
-        min-width: 0;
-        
-        /* Apply a solid color background for debugging/safety in case image fails */
-        background-color: #444; 
-    }
-
-    .class-card-button:focus, 
-    .class-card-button:hover {
-        transform: none; 
-        box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
-    }
+    font-size: 32px;
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 1);
+    
+    background: rgba(0, 0, 0, 0.4); 
+    transition: background 0.2s;
 }
 
+.class-card-button:hover .class-label-overlay {
+    background: rgba(0, 0, 0, 0.6); 
+}
+
+/* VIDEO SELECTION GRID OVERRIDES */
+.class-selection-grid.video-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+    gap: 30px;
+    width: 100%;
+    padding: 20px 40px;
+    box-sizing: border-box;
+    overflow-x: hidden; 
+    white-space: normal;
+    margin-top: 20px;
+}
+
+.video-thumbnail-button {
+    flex: unset;
+    height: auto; 
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    transform: none; 
+    border: 5px solid transparent;
+}
+
+.video-thumbnail-button:focus,
+.video-thumbnail-button:hover {
+    border-color: #007bff;
+    box-shadow: 0 0 20px rgba(0, 123, 255, 0.5);
+    transform: scale(1.03);
+}
+
+.thumbnail-title-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 0 10px;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+    white-space: normal;
+    transition: background 0.2s;
+}
+
+.video-thumbnail-button:hover .thumbnail-title-overlay {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.video-thumbnail-button::after {
+    content: '▶';
+    font-size: 50px;
+    color: rgba(255, 255, 255, 0.8);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 1.0);
+    transition: color 0.2s;
+}
+
+.video-thumbnail-button:hover::after,
+.video-thumbnail-button:focus::after {
+    color: #ffd700; 
+}
 
 /* =======================================================================
-   MODAL STYLES (TV-Optimized Layout)
+   MODAL STYLES (Full-Screen Player) - UPDATED
    ======================================================================= */
 
 .modal-overlay {
@@ -242,172 +280,237 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow-y: hidden; 
+    overflow: hidden; 
 }
 
 .modal-content {
-    background-color: #1a1a1a;
+    background-color: #000; 
     width: 100%; 
     height: 100vh;
     border-radius: 0;
-    padding: 10px;
+    padding: 0;
     position: relative;
     display: flex;
     flex-direction: column; 
+    justify-content: center;
+    align-items: center; 
 }
 
 .modal-close {
     position: absolute;
-    top: 15px; 
-    right: 15px; 
-    background-color: rgba(255, 255, 255, 0.1);
-    border: none;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 2px solid #fff;
     color: #fff;
-    font-size: 20px; 
+    font-size: 18px;
+    font-weight: bold;
     cursor: pointer;
     z-index: 1001;
-    padding: 10px 15px; 
-    border-radius: 5px;
-    transition: background-color 0.2s, outline 0.2s;
+    padding: 12px 18px;
+    border-radius: 8px;
+    transition: background-color 0.2s, transform 0.2s;
+    outline: none;
 }
 
 .modal-close:focus,
 .modal-close:hover {
     background-color: rgba(255, 255, 255, 0.3);
-    outline: 3px solid white; 
+    transform: scale(1.05);
 }
 
 .modal-top-section {
     display: flex;
-    flex-direction: column; 
-    flex-grow: 1; 
-    padding-top: 40px; 
-    overflow-y: auto; 
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
 .modal-player-wrapper {
     position: relative;
-    width: 100%;
-    max-width: 1300px; 
-    margin: 0 auto; 
-    order: 2;
+    width: 95%;
+    max-width: 1600px;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .modal-player-wrapper .full-screen-player-iframe {
     width: 100%;
-    aspect-ratio: 16 / 9; 
-    min-height: 500px; 
-    pointer-events: auto; 
+    height: 100%;
+    border: none;
+    pointer-events: auto;
 }
 
 .modal-video-details {
-    color: #fff;
-    padding: 25px 0; 
-    width: 90%;
-    max-width: 1300px; 
-    margin: 0 auto;
-    border-bottom: 1px solid #444;
-    margin-bottom: 20px;
-    order: 3;
+    width: 95%;
+    max-width: 1600px;
+    margin-top: 20px;
+    padding: 0 10px;
+    text-align: left;
 }
 
 .modal-video-details h2 {
-    font-size: 28px; 
-    margin-top: 0;
+    margin: 0 0 10px 0;
+    font-size: 24px;
+    color: #fff;
 }
 
 .modal-meta {
-    font-size: 16px; 
-    color: #bbb;
-    margin-bottom: 5px;
-}
-
-/* --- BOTTOM SECTION: Next Videos (Horizontal List) --- */
-.modal-bottom-sidebar {
-    flex: 0 0 auto; 
-    padding: 15px 0; 
-    width: 90%;
-    max-width: 1300px; 
-    margin: 0 auto;
-    order: 1; 
-}
-
-.modal-bottom-sidebar h3 {
-    color: #fff;
-    margin: 10px 0;
-    font-size: 20px; 
-}
-
-.next-videos-list {
-    display: flex;
-    overflow-x: auto; 
-    padding-bottom: 20px; 
-    gap: 30px; 
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
-.next-videos-list::-webkit-scrollbar {
-    display: none;
-}
-
-
-.next-video-item {
-    flex: 0 0 auto;
-    width: 300px; 
-    height: auto;
-    cursor: pointer;
-    border-radius: 8px;
-    background-color: #2c2c2c;
-    padding: 10px; 
-    transition: background-color 0.2s, transform 0.2s;
-    outline: none; 
-}
-
-/* Focus styles for sidebar items and visual focus */
-.next-video-item:hover, 
-.next-video-item:focus,
-.next-video-item.focused-remote { 
-    background-color: #383838;
-    transform: scale(1.05); 
-    outline: 5px solid yellow; 
-}
-
-.next-video-thumbnail {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-radius: 6px;
-    margin-bottom: 8px; 
-}
-
-.next-video-title {
-    font-size: 16px; 
-    font-weight: 500;
     margin: 0;
+    color: #ccc;
+    font-size: 16px;
+}
+
+.video-error-box {
+    background: #333;
     color: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 18px;
 }
 
-.next-video-meta {
-    font-size: 14px; 
-    color: #999;
-    margin: 0;
-}
+/* =======================================================================
+   MOBILE RESPONSIVENESS
+   ======================================================================= */
+@media (max-width: 768px) {
+    .header {
+        font-size: 28px;
+        padding-left: 10px;
+    }
+    
+    .class-selection-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 10px;
+        margin-top: 30px;
+        overflow-x: hidden;
+        white-space: normal;
+    }
 
+    .class-card-button {
+        flex: unset;
+        width: 100%;
+        height: 150px;
+        border: 4px solid transparent;
+        border-radius: 10px;
+        transform: none !important;
+        min-width: unset;
+    }
+    
+    .class-card-button:focus,
+    .class-card-button:hover {
+        transform: scale(1.02);
+    }
+    
+    .class-label-overlay {
+        font-size: 24px;
+    }
 
-/* --- Mobile Responsiveness for Modal (General) --- */
+    .class-selection-grid.video-grid-container {
+        grid-template-columns: repeat(1, 1fr);
+        padding: 10px;
+        gap: 15px;
+    }
+    
+    .video-thumbnail-button {
+        border: 4px solid transparent;
+        aspect-ratio: 16 / 9;
+    }
+    
+    .video-thumbnail-button:focus,
+    .video-thumbnail-button:hover {
+        transform: scale(1.02);
+    }
+    
+    .video-thumbnail-button::after {
+        font-size: 30px;
+    }
+    
+    .thumbnail-title-overlay {
+        font-size: 14px;
+        padding: 5px 10px;
+        height: 35%;
+    }
 
-@media (max-width: 900px) {
     .modal-content {
         padding: 5px;
     }
+    
+    .modal-close {
+        top: 10px;
+        right: 10px;
+        padding: 8px 12px;
+        font-size: 16px;
+    }
+    
     .modal-player-wrapper {
-        min-height: 250px;
-        min-width: 250px;
-    }
-
-    .modal-bottom-sidebar {
         width: 100%;
-        padding-left: 5px;
-        padding-right: 5px;
+        height: 60vh;
     }
+    
+    .modal-video-details h2 {
+        font-size: 20px;
+    }
+    
+    .modal-meta {
+        font-size: 14px;
+    }
+}
+/* =======================================================================
+   FULLSCREEN FALLBACK STYLES
+   ======================================================================= */
+
+.fullscreen-fallback-button {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 1001;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.fullscreen-fallback-button:hover,
+.fullscreen-fallback-button:focus {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+/* YouTube iframe specific styles */
+.youtube-iframe {
+    border: none;
+    border-radius: 10px;
+}
+
+/* =======================================================================
+   FULLSCREEN MODE STYLES
+   ======================================================================= */
+
+:fullscreen .modal-content,
+:-webkit-full-screen .modal-content,
+:-moz-full-screen .modal-content,
+:-ms-fullscreen .modal-content {
+    width: 100vw;
+    height: 100vh;
+}
+
+:fullscreen .modal-player-wrapper,
+:-webkit-full-screen .modal-player-wrapper,
+:-moz-full-screen .modal-player-wrapper,
+:-ms-fullscreen .modal-player-wrapper {
+    height: 85vh;
 }
