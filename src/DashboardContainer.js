@@ -1,160 +1,98 @@
-// src/DashboardContainer.js - FINAL CORRECTED VERSION
+// src/components/Login.js
+import React, { useState } from 'react';
 
-import React, { useState, useCallback, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom'; 
-import ClassFilterScreen from './components/ClassFilterScreen';
-import VideoListSection from './components/VideoListSection';
+// Assuming you are using 'axios' for easier HTTP requests.
+// You might need to install it: npm install axios
+import axios from 'axios'; 
 
-const API_BASE_URL = 'https://vrplay.in/lms/lms.php';
+// Define the API endpoint for login
+const LOGIN_API_URL = 'http://your-backend-api.com/api/login'; 
 
-function DashboardContainer() {
-    const navigate = useNavigate();
-    const [searchParams, setSearchParams] = useSearchParams(); 
-    
-    // Initialize state by reading the 'class' param from the URL
-    const initialClass = searchParams.get('class');
-    
-    const [videos, setVideos] = useState(null);
+function Login({ onLoginSuccess, onNavigateReset }) {
+    const [username, setUsername] = useState('');
+    const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
-    const [fetchError, setFetchError] = useState(null);
-    // Use the URL param for the initial class state
-    const [selectedClass, setSelectedClass] = useState(initialClass); 
-    
-    // API Call to fetch video list (Logic remains the same)
-    const fetchVideosForClass = useCallback(async (classYear) => {
-        if (!classYear) return;
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setError('');
         setLoading(true);
-        setFetchError(null);
-        setVideos(null);
 
-        const apiUrl = `${API_BASE_URL}?class_filter=${classYear}`;
-        
         try {
-            const response = await fetch(apiUrl);
-            if (!response.ok) {
-                throw new Error(`HTTP error! Status: ${response.status}`);
-            }
-            const data = await response.json();
-            
-            if (!Array.isArray(data)) {
-                setVideos([]);
-                setFetchError(`No videos found for Class ${classYear}.`);
-                return;
-            }
-            
-            setVideos(data || []);
+            // --- REAL API AUTH LOGIC ---
+            const response = await axios.post(LOGIN_API_URL, {
+                username: username, // Send username and password in the request body
+                password: password,
+            });
 
-            if (data.length === 0) {
-                setFetchError(`No videos found for Class ${classYear}.`);
-            }
+            // Assuming the API returns a response like:
+            // { token: 'jwt-token-string', user: { id: 1, name: 'Admin' } }
             
-        } catch (error) {
-            console.error("API Fetch Exception:", error);
-            setFetchError(`Failed to load videos: ${error.message}`);
-            setVideos([]);
-        } finally {
-            setLoading(false);
-        }
-    }, []);
-    
-    // EFFECT 1: Fetch videos on mount if class is present in URL
-    useEffect(() => {
-        if (selectedClass && !videos) {
-            fetchVideosForClass(selectedClass);
-        }
-    }, [selectedClass, videos, fetchVideosForClass]);
-
-    // EFFECT 2: Synchronize state when URL parameter changes (e.g., via browser back/forward)
-    useEffect(() => {
-        const classFromUrl = searchParams.get('class');
-        if (classFromUrl !== selectedClass) {
-            setSelectedClass(classFromUrl);
-            if (classFromUrl) {
-                fetchVideosForClass(classFromUrl);
+            const token = response.data.token;
+            
+            if (token) {
+                // Success: Pass the token to the parent component
+                onLoginSuccess(token); 
             } else {
-                setVideos(null);
-                setFetchError(null);
+                // Handle cases where the API call is successful but the response data is missing the token
+                setError('Login successful, but no token received. Please try again.');
             }
+        } catch (err) {
+            // Error handling for non-2xx status codes (e.g., 401 Unauthorized) or network errors
+            let errorMessage = 'Login failed. Please check your credentials and try again.';
+            
+            // Try to extract a specific error message from the API response
+            if (err.response && err.response.data && err.response.data.message) {
+                errorMessage = err.response.data.message; // E.g., "Invalid Credentials"
+            } else if (err.message) {
+                // Network or other error
+                errorMessage = 'An error occurred: ' + err.message;
+            }
+            
+            setError(errorMessage);
+        } finally {
+            setLoading(false); // Stop loading regardless of success or failure
         }
-    }, [searchParams, selectedClass, fetchVideosForClass]);
+    };
 
-
-    const handleClassSelect = useCallback((classYear) => {
-        setSelectedClass(classYear);
-        // 👈 ROUTER FIX: Use setSearchParams to update the URL
-        setSearchParams({ class: classYear }); 
-        fetchVideosForClass(classYear);
-    }, [fetchVideosForClass, setSearchParams]);
-
-    // Redirection to Standalone Player
-    const handleVideoSelect = useCallback((index) => {
-        if (!videos || videos.length === 0) return;
-        
-        const videoLink = videos[index].youtube_link;
-        if (!videoLink) {
-            console.error("Video link missing.");
-            return;
-        }
-
-        const encodedVideoLink = encodeURIComponent(videoLink);
-        // 👈 ROUTER FIX: Use navigate to switch to the player route safely.
-        navigate(`/player?videoUrl=${encodedVideoLink}`); 
-
-    }, [videos, navigate]);
-    
-    const handleClassChange = useCallback(() => {
-        setSelectedClass(null);
-        setVideos(null);
-        setFetchError(null);
-        // 👈 ROUTER FIX: Clear URL parameters to show ClassFilterScreen
-        setSearchParams({});
-    }, [setSearchParams]);
-
-    // --- RENDER LOGIC ---
-    if (selectedClass === null || selectedClass === undefined) {
-        return <ClassFilterScreen onSelectClass={handleClassSelect} />;
-    }
-    
-    if (loading || fetchError || !videos) {
-        if (loading) {
-             return (
-                <div className="center-container" style={{height: '100vh', justifyContent: 'center'}}>
-                    <div className="spinner"></div>
-                    <p className="loading-text">Loading videos for Class {selectedClass}...</p>
-                </div>
-            );
-        }
-        
-        return (
-            <div className="center-container" style={{padding: '20px', height: '100vh', justifyContent: 'center', alignItems: 'center'}}>
-                <div className="no-content-container" style={{textAlign: 'center'}}>
-                    <h1 className="header">Content Not Available</h1>
-                    <p className="no-content-text">{fetchError || `No videos found for Class ${selectedClass}.`}</p>
-                    <button 
-                        onClick={handleClassChange}
-                        className="refresh-button"
-                        tabIndex={0}
-                        style={{marginTop: '20px'}}
-                    >
-                        ← BACK TO CLASS SELECTION
-                    </button>
-                </div>
-            </div>
-        );
-    }
-    
-    if (videos && videos.length > 0) {
-        return (
-            <VideoListSection 
-                videos={videos}
-                selectedClass={selectedClass}
-                onVideoSelect={handleVideoSelect}
-                onClassChange={handleClassChange}
-            />
-        );
-    }
-
-    return null;
+    return (
+        <div className="login-container">
+            <h2>Admin Login</h2>
+            <form onSubmit={handleSubmit}>
+                <input
+                    type="text"
+                    placeholder="Username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    required
+                />
+                <input
+                    type="password"
+                    placeholder="Password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                />
+                <button type="submit" disabled={loading}>
+                    {loading ? 'Logging in...' : 'Login'}
+                </button>
+                {error && <p className="error-message" style={{ color: 'red' }}>{error}</p>}
+            </form>
+            
+            <p className="reset-link">
+                <a 
+                    href="" 
+                    onClick={(e) => {
+                        e.preventDefault();
+                        onNavigateReset();
+                    }}
+                >
+                    Forgot Password?
+                </a>
+            </p>
+        </div>
+    );
 }
 
-export default DashboardContainer;
+export default Login;

@@ -38,8 +38,10 @@ const StandaloneVideoPlayer = () => {
     }, [handleGoBack]);
 
     // Construct the embed URL manually
+    // Construct the embed URL manually
     const embedUrl = videoId 
-        ? `https://www.youtube.com/embed/${videoId}?autoplay=1&modestbranding=1&rel=0&origin=${encodeURIComponent(window.location.origin)}&fs=1&controls=1&enablejsapi=1`
+        ? `https://www.youtube.com/embed/${videoId}?autoplay=1&modestbranding=1&rel=0&origin=${encodeURIComponent(window.location.origin)}&fs=1&controls=1&enablejsapi=1&mute=0&playsinline=1`
+        // 👆 Added &mute=0&playsinline=1 for reliable, unmuted playback
         : '';
     
     if (!videoId) {

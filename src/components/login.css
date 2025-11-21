@@ -1,0 +1,107 @@
+/* src/components/login.css */
+
+.login-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    transition: opacity 0.3s ease;
+}
+
+.login-container.loading {
+    opacity: 0.6;
+    pointer-events: none; /* Disable interaction while loading */
+}
+
+.login-container h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 0.9em;
+}
+
+.form-field {
+    margin-bottom: 20px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-field input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box; /* Include padding in the element's total width and height */
+    font-size: 1em;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+button[type="submit"]:disabled {
+    background-color: #a8d0ff;
+    cursor: not-allowed;
+}
+
+.error-message {
+    color: #d9534f;
+    background-color: #fdd;
+    padding: 10px;
+    border-radius: 4px;
+    margin-top: 15px;
+    text-align: center;
+    border: 1px solid #d9534f;
+}
+
+.reset-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.link-style-button {
+    background: none;
+    border: none;
+    color: #007bff;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+    font-size: 1em;
+}
+
+.link-style-button:hover {
+    color: #0056b3;
+}
+
+.link-style-button:disabled {
+    color: #999;
+    cursor: not-allowed;
+    text-decoration: none;
+}
